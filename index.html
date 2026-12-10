@@ -3221,6 +3221,7 @@ const QR=(()=>{
  async function render(kind,sn){const c=document.createElement('canvas'),f=kind=='bw'?'mono':(sn.filter=='mono'?'none':sn.filter),s0=S,had=s0&&('qrUrl' in s0),u=s0&&s0.qrUrl;
   if(s0)delete s0.qrUrl;try{compose(c,sn.shots,f,sn.refs,sn.rm)}finally{if(s0&&had)s0.qrUrl=u}
   if(kind=='bw')gray(c);const b=await blob(c,.92);if(!b||b.size<1000)throw new Error('Could not create the photo');return b}
+ async function meta(c,b){return{color:{size:c.size,sha256:await sha(c)},bw:{size:b.size,sha256:await sha(b)}}}
  const note=()=>{try{typeof menuNote=='function'&&menuNote()}catch(e){}},
   nt=()=>{const n=jobs.size,f=fails.length;return(n?' \u00b7 uploading '+n+' QR photo set'+(n>1?'s':''):'')+(f?' \u00b7 \u26A0 '+f+' QR upload'+(f>1?'s':'')+' failed':'')},
   busy=u=>[...jobs].some(j=>j.url===u);
@@ -3230,15 +3231,15 @@ const QR=(()=>{
   if(st>=400&&st<500&&st!=408&&st!=409&&st!=429)throw e;if(!navigator.onLine){await offline();continue}if(++i>n)throw e;await sleep(Math.min(30000,2000*Math.pow(2,i-1)))}}}
  async function bg(sess,sn){const job={sid:sess.sessionId,url:sess.url,t:Date.now(),err:''};jobs.add(job);note();
   try{await sleep(600);                                              /* let the print step start first */
-   const cb=await render('color',sn),pc=retry(t=>put(sess.uploads.color.url,cb,t),job,7);pc.catch(()=>{});
-   
-   await pc;const ch=await sha(cb);
-   await retry(()=>post('/api/complete-session',{sessionId:job.sid,files:{color:{size:cb.size,sha256:ch}}},60000),job,7)}
-  catch(e){console.warn('QR upload failed',e);fails.push({sid:job.sid,url:job.url,err:job.err||String(e&&e.message||e)})}
+   const cb=await render('color',sn),bb=await render('bw',sn);
+   await Promise.all([retry(t=>put(sess.uploads.color.url,cb,t),job,7),retry(t=>put(sess.uploads.bw.url,bb,t),job,7)]);
+   const files=await meta(cb,bb);
+   await retry(()=>post('/api/complete-session',{sessionId:job.sid,files},60000),job,7)}
+  catch(e){console.warn('QR upload failed',e);fails.push({sid:job.sid,url:job.url,err:job.err||String(e&&e.message||e)});post('/api/fail-session',{sessionId:job.sid},15000).catch(()=>{})}
   finally{jobs.delete(job);note()}}
  const cur=()=>{if(W.s!==S){W.s=S;W.sess=null;W.p=null}return W},
   fresh=s=>!!s&&Date.now()-s.t<20*6e4,
-  okSess=d=>!!(d&&d.sessionId&&d.uploads&&d.uploads.color&&OKURL.test(String(d.url||'')));
+  okSess=d=>!!(d&&d.sessionId&&d.uploads&&d.uploads.color&&d.uploads.bw&&OKURL.test(String(d.url||'')));
  /* called when the guest reaches the filter screen: gets the link ahead of time so Done does not wait for it */
  function warm(){try{const w=cur();if(!earlyOn()||!on()||!navigator.onLine||fresh(w.sess)||w.p)return;
   w.p=post('/api/create-session',{early:true},10000).then(d=>{if(okSess(d))w.sess=Object.assign({},d,{t:Date.now()});else earlyOk=false}).catch(e=>{if(e&&e.status>=400&&e.status<500)earlyOk=false}).then(()=>{w.p=null})}catch(e){}}
@@ -3256,10 +3257,11 @@ const QR=(()=>{
   try{QRX.mk(d.url)}catch(e){await noQr(show,e);return'skip'}   /* proves the QR can be built */
   const sn=snap();done(d.url,d.expiresAt,qk);bg(d,sn);return'ok'}
  async function legacy(show,SPIN,qk){show(SPIN+'<h2>Preparing your QR code\u2026</h2><p>Saving your photos online</p>');
-  let dead=false;const sn=snap(),run=async()=>{const cb=await render('color',sn),ch=await sha(cb),
-    s=await post('/api/create-session',{files:{color:{size:cb.size,sha256:ch}}});
-   await put(s.uploads.color.url,cb);
-   const d=await post('/api/complete-session',{sessionId:s.sessionId},60000);   /* server re-downloads and verifies the file */
+  let dead=false;const sn=snap(),run=async()=>{const cb=await render('color',sn),bb=await render('bw',sn),files=await meta(cb,bb),
+    s=await post('/api/create-session',{});
+   await Promise.all([put(s.uploads.color.url,cb),put(s.uploads.bw.url,bb)]);
+   const d=await post('/api/complete-session',{sessionId:s.sessionId,files},60000);   /* server re-downloads and verifies both files */
+   d.url=d.url||s.url;                                                                  /* the link comes from create-session */
    if(!OKURL.test(d.url))throw new Error('Unexpected link from server');
    QRX.mk(d.url);if(dead)return;done(d.url,d.expiresAt,qk)};
   try{await Promise.race([run(),new Promise((_,rj)=>setTimeout(()=>{dead=true;rj(new Error('The connection is too slow'))},Math.max(8,cfg.qrWait||25)*1000))])}
