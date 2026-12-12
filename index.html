@@ -3216,11 +3216,24 @@ const QR=(()=>{
   if(!r.ok){let t='';try{t=await r.text()}catch(e){}if(again&&(r.status==409||/exist|duplicate/i.test(t)))return;const er=new Error('Photo upload failed (HTTP '+r.status+')');er.status=r.status;throw er}}
  async function sha(b){try{if(!(window.crypto&&crypto.subtle))return null;const h=new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()));return[...h].map(v=>v.toString(16).padStart(2,'0')).join('')}catch(e){return null}}
  function gray(c){const x=c.getContext('2d'),im=x.getImageData(0,0,c.width,c.height),d=im.data;for(let i=0;i<d.length;i+=4){const y=Math.round(.299*d[i]+.587*d[i+1]+.114*d[i+2]);d[i]=d[i+1]=d[i+2]=y}x.putImageData(im,0,0)}
+ /* B&W download = 203 dpi thermal look: the strip is resampled to a 203 dpi dot grid (80 mm roll = 639 dots wide, change with cfg.qrBwDots),
+    dithered to pure black/white dots (Floyd-Steinberg, same as the menu pictures), then enlarged by a whole number with sharp edges so every dot stays a crisp square.
+    Only the B&W file that goes to the QR download page is changed. The colour file, the print and the saved photos are not touched. */
+ function ditherBW(g,w,h){for(let y=0;y<h;y++)for(let z=0;z<w;z++){const i=y*w+z,o=g[i],q=o<128?0:255,e=o-q;g[i]=q;
+   if(z+1<w)g[i+1]+=e*7/16;if(y+1<h){if(z>0)g[i+w-1]+=e*3/16;g[i+w]+=e*5/16;if(z+1<w)g[i+w+1]+=e/16}}return g}
+ function thermal203(src){const dw=Math.max(64,Math.round(+cfg.qrBwDots||639)),dh=Math.max(1,Math.round(src.height*dw/src.width)),k=Math.max(1,Math.round(1800/dw)),
+   s=document.createElement('canvas');s.width=dw;s.height=dh;const sx=s.getContext('2d');sx.imageSmoothingQuality='high';sx.drawImage(src,0,0,dw,dh);
+  const im=sx.getImageData(0,0,dw,dh),p=im.data,n=dw*dh,g=new Float32Array(n);
+  for(let i=0,j=0;i<n;i++,j+=4){const v=(.299*p[j]+.587*p[j+1]+.114*p[j+2]-128)*1.12+136;g[i]=v<0?0:v>255?255:v}
+  ditherBW(g,dw,dh);
+  for(let i=0,j=0;i<n;i++,j+=4){p[j]=p[j+1]=p[j+2]=g[i];p[j+3]=255}
+  sx.putImageData(im,0,0);
+  const o=document.createElement('canvas');o.width=dw*k;o.height=dh*k;const ox=o.getContext('2d');ox.imageSmoothingEnabled=false;ox.drawImage(s,0,0,o.width,o.height);return o}
  const snap=()=>({shots:(S.shots||[]).slice(),filter:S.filter,refs:S.refs,rm:S.rm});
  /* Both versions are drawn WITHOUT a QR. compose() reads S.qrUrl, so hide it while drawing (the link already exists in fast mode). */
  async function render(kind,sn){const c=document.createElement('canvas'),f=kind=='bw'?'mono':(sn.filter=='mono'?'none':sn.filter),s0=S,had=s0&&('qrUrl' in s0),u=s0&&s0.qrUrl;
   if(s0)delete s0.qrUrl;try{compose(c,sn.shots,f,sn.refs,sn.rm)}finally{if(s0&&had)s0.qrUrl=u}
-  if(kind=='bw')gray(c);const b=await blob(c,.92);if(!b||b.size<1000)throw new Error('Could not create the photo');return b}
+  const o=kind=='bw'?thermal203(c):c,b=await blob(o,kind=='bw'?.97:.92);if(!b||b.size<1000)throw new Error('Could not create the photo');return b}
  async function meta(c,b){return{color:{size:c.size,sha256:await sha(c)},bw:{size:b.size,sha256:await sha(b)}}}
  const note=()=>{try{typeof menuNote=='function'&&menuNote()}catch(e){}},
   nt=()=>{const n=jobs.size,f=fails.length;return(n?' \u00b7 uploading '+n+' QR photo set'+(n>1?'s':''):'')+(f?' \u00b7 \u26A0 '+f+' QR upload'+(f>1?'s':'')+' failed':'')},
