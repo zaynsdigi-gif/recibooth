@@ -1163,7 +1163,7 @@ wakeOn();
 
           <div class="rb-grow"></div>
           <div class="rb-foot" aria-hidden="true">
-            <p class="rb-bye">HAVE A RECI-DAY!</p>
+            <p class="rb-bye" id="mBye">HAVE A RECI-DAY!</p>
             <p class="rb-hash">######## <span id="rbDate2">2026.12.07</span> ########</p>
             <svg class="rb-bar" id="rbBar" viewBox="0 0 300 40" preserveAspectRatio="none"></svg>
             <p class="rb-cap">&lsquo;Smile Drop&rsquo; &middot; RECIBOOTH by YJStudio</p>
@@ -1263,7 +1263,7 @@ wakeOn();
 <div id="gdet"><div class="rbox"><div class="top"><h2 id="gTit" style="font-size:16px"></h2><button class="btn sm" style="margin-left:auto" onclick="GAL.close()">Close</button></div><p class="hint" id="gMeta"></p>
 <div class="gb"><div style="flex:1 1 260px;min-width:0"><img id="gImg" alt="Saved session"></div><div style="flex:1 1 240px;display:flex;flex-direction:column;gap:10px">
 <div class="rw"><span>Copies</span><div class="st"><button class="btn sm" onclick="GAL.cp(-1)" aria-label="Fewer copies">&minus;</button><b id="gCp">1</b><button class="btn sm" onclick="GAL.cp(1)" aria-label="More copies">+</button></div></div>
-<button class="btn pri" id="gPrint" onclick="GAL.print()">Print</button><button class="btn" id="gSave" onclick="GAL.save()">Save final strip</button><button class="btn" id="gRe" onclick="GAL.reopen()">Reopen and edit</button><button class="btn" onclick="GAL.raw()">Save RAW photos (ZIP)</button><button class="btn" onclick="GAL.del()">Delete session</button></div></div></div></div>
+<select class="pbsel" id="gPaper" aria-label="Paper size" onchange="pbSet(this.value)"></select><button class="btn pri" id="gPrint" onclick="GAL.print()">Print</button><button class="btn" id="gSave" onclick="GAL.save()">Save final strip</button><button class="btn" id="gRe" onclick="GAL.reopen()">Reopen and edit</button><button class="btn" onclick="GAL.raw()">Save RAW photos (ZIP)</button><button class="btn" onclick="GAL.del()">Delete session</button></div></div></div></div>
 <div id="dlg" role="dialog" aria-modal="true"><div class="rbox"><p id="dlgMsg"></p><input type="text" id="dlgIn" hidden><div class="dq" id="dlgQ" hidden><button type="button" class="btn sm" id="dlgGm">@gmail.com</button></div><div class="chips" style="justify-content:flex-end"><button class="btn sm" id="dlgNo">Cancel</button><button class="btn sm pri" id="dlgOk">OK</button></div><div id="dlgKb" hidden></div></div></div>
 <div id="pinp" role="dialog" aria-modal="true" aria-labelledby="pinMsg"><div class="rbox"><p id="pinMsg"></p><div class="pdots" id="pinDots" aria-live="polite"></div><div class="pkeys" id="pinKeys"></div></div></div>
 <div id="toast"></div>
@@ -1353,8 +1353,8 @@ return api})();
 </script>
 <script>
 const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const def={timer:5,gap:2,retake:45,mirror:true,caption:'Photobooth',cam:'',layout:'strip4',frame:'ink',design:'',theme:'auto',refs:[],designs:[],refAdj:{},refHide:[],refBg:'blur',idle:120,event:'',camOff:'menu',zipMax:1500,mailUrl:'https://script.google.com/macros/s/AKfycbxwpXk_2hqmlpOp0Lv8xAM3-laXX5OxRhYbKlkTT_62zON-UsebTpm-pG-J-azaPnxu/exec',mailKey:'photobooth',mailSubj:'Your photobooth photos',mailRaw:false,mailAsk:false,camOpt:'off',mode:'operating',doneSecs:10,mailSecs:30,printUrl:'',printerName:'',qrOn:true,qrApi:'https://recibooth-download-page-recibooth-d-umber.vercel.app/',qrKey:'!ynnojimenez12345ynnojimenez12345!'};
-let cfg={...def,refs:[],designs:[],refAdj:{},refHide:[]};try{Object.assign(cfg,JSON.parse(localStorage.getItem('pb')||'{}'))}catch(e){}cfg.designs=(cfg.designs||[]).filter(o=>o&&o.src);cfg.refs=(cfg.refs||[]).filter(o=>o&&o.src);if(cfg.layout=='tpl')cfg.layout='strip4';
+const def={timer:5,gap:2,retake:45,mirror:true,caption:'Photobooth',cam:'',layout:'strip4',frame:'ink',design:'',theme:'auto',refs:[],designs:[],refAdj:{},refHide:[],refBg:'blur',idle:120,event:'',camOff:'menu',zipMax:1500,mailUrl:'https://script.google.com/macros/s/AKfycbx7THm4CH-YRATEcAx_1ocA-Owkrj01qZYV81Rhkr2NidRuj-yU0OQY6WlF0yGG1hwP/exec',mailKey:'photobooth',mailSubj:'Your photobooth photos',mailRaw:false,mailAsk:false,camOpt:'off',mode:'operating',doneSecs:10,mailSecs:30,printUrl:'',printerName:'',printerMode:'windows',blePrinterName:'',blePrintQuality:'graphics',blePaperType:'continuous',qrOn:true,qrApi:'https://recibooth-qr-download-s91h.vercel.app/',qrKey:'!ReciBooth123456789!'};
+let cfg={...def,refs:[],designs:[],refAdj:{},refHide:[]};try{Object.assign(cfg,JSON.parse(localStorage.getItem('pb')||'{}'))}catch(e){}/* devices that still hold an old default move to the new one; custom values are kept */for(const[k,o]of Object.entries({mailUrl:'https://script.google.com/macros/s/AKfycbxwpXk_2hqmlpOp0Lv8xAM3-laXX5OxRhYbKlkTT_62zON-UsebTpm-pG-J-azaPnxu/exec',qrApi:'https://recibooth-download-page-recibooth-d-umber.vercel.app/',qrKey:'!ynnojimenez12345ynnojimenez12345!'}))if(cfg[k]===o)cfg[k]=def[k];cfg.designs=(cfg.designs||[]).filter(o=>o&&o.src);cfg.refs=(cfg.refs||[]).filter(o=>o&&o.src);if(cfg.layout=='tpl')cfg.layout='strip4';
 /* Camera optimization (Settings > Camera). off = unchanged behaviour. */
 const CAMO={off:{n:'Off (best quality)',w:1920,h:1080,fps:0,pv:640,pfps:0,lite:0},bal:{n:'Balanced',w:1920,h:1080,fps:30,pv:480,pfps:0,lite:1},low:{n:'Low-end device',w:1920,h:1080,fps:15,pv:320,pfps:15,lite:1}};
 /* Output safety: w/h stay at the Off values on purpose. Optimization only changes the live preview, frame rate and screen effects, never what a photo is captured or saved from. */
@@ -1378,6 +1378,33 @@ function geo(L){if(L.dbl){const cg=L.cg||L.pad,W=L.pad*2+2*L.sw+cg,t=L.top??L.pa
 const FR={white:['#ffffff','#2b2f45'],blush:['#ffd3ef','#7a2d68'],peri:['#c9d1ff','#2b2f6b'],ink:['#1d2033','#ffffff'],chrome:['chrome','#2b2f45']};
 const FL={none:{},mono:{s:0,c:1.15},warm:{r:14,bl:-12,s:1.1},cool:{bl:16,r:-8},y2k:{s:1.3,r:20,bl:22,bri:8,c:1.05},film:{s:.85,c:1.1,fade:.16,g:6,r:8},dreamy:{bri:18,c:.88,s:1.1,fade:.2},pop:{s:1.5,c:1.2}};
 const FN={none:'Original',mono:'Mono',warm:'Warm',cool:'Cool',y2k:'Y2K pink',film:'Film',dreamy:'Dreamy',pop:'Pop'};
+/* ===== Print paper sizes: always full bleed. Default = the standard size closest to the strip. ===== */
+const PSZ=[['2x6','Photo strip 2×6″',2,6],['3R','3R · 3.5×5″',3.5,5],['4R','4R · 4×6″',4,6],['5R','5R · 5×7″',5,7],['6R','6R · 6×8″',6,8],['8R','8R · 8×10″',8,10],['S8R','S8R · 8×12″',8,12],['A6','A6 · 105×148 mm',105/25.4,148/25.4],['A5','A5 · 148×210 mm',148/25.4,210/25.4],['A4','A4 · 210×297 mm',210/25.4,297/25.4],['letter','Letter · 8.5×11″',8.5,11],['legal','Legal · 8.5×14″',8.5,14]];
+const BLEED_IN=1.5/25.4;
+/* DPI of a composed strip (needed to know its real size in inches) */
+function pbDpi(w,h){let m={};try{m=JSON.parse(localStorage.getItem('pbDpi')||'{}')}catch(e){}
+ const p=document.querySelector('#prev'),k=w+'x'+h,half=(w/2)+'x'+h;
+ if(p&&p.height==h&&(p.width==w||p.width*2==w)){const d=cfg.layout=='tpl'?(LAY.tpl&&LAY.tpl.dpi)||300:(p.width>p.height?200:232);m[p.width+'x'+h]=d;try{localStorage.setItem('pbDpi',JSON.stringify(m))}catch(e){}return d}
+ return m[k]||m[half]||({'1160x1624':232,'580x1624':232,'1400x1000':200})[k]||300}
+/* paper for a w×h pixel strip, returned in inches, same orientation as the strip */
+function pbPick(w,h,dpi){dpi=dpi||pbDpi(w,h);const a=Math.min(w,h)/dpi,b=Math.max(w,h)/dpi,sel=cfg.paper||'auto';let p=PSZ.find(z=>z[0]==sel);
+ if(sel=='exact')p=['exact','Exact strip size',a,b];
+ else if(sel=='custom'){const x=+cfg.paperW||5,y=+cfg.paperH||7;p=['custom','Custom',Math.min(x,y),Math.max(x,y)]}
+ else if(!p){const score=z=>Math.abs(Math.log(a/z[2]))+Math.abs(Math.log(b/z[3]));p=PSZ.reduce((m,z)=>score(z)<score(m)?z:m)}
+ const land=w>h;return{key:p[0],name:p[1],pw:+(land?p[3]:p[2]).toFixed(3),ph:+(land?p[2]:p[3]).toFixed(3)}}
+/* strip -> canvas shaped exactly like the paper, image covering it plus bleed on all sides */
+function pbSheet(src,dpi){const P=pbPick(src.width,src.height,dpi),k=Math.max((P.pw+2*BLEED_IN)/src.width,(P.ph+2*BLEED_IN)/src.height),cv=document.createElement('canvas');
+ cv.width=Math.round(P.pw/k);cv.height=Math.round(P.ph/k);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.imageSmoothingQuality='high';x.drawImage(src,(cv.width-src.width)/2,(cv.height-src.height)/2);
+ return{...P,cv}}
+function pbPageCss(P,multi){let st=$('#pgs');if(!st){st=document.createElement('style');st.id='pgs';document.head.appendChild(st)}
+ const sz='width:'+P.pw+'in;height:'+P.ph+'in',pg=multi?';break-after:page;page-break-after:always':'';
+ st.textContent='@page{size:'+P.pw+'in '+P.ph+'in;margin:0}@media print{html,body{margin:0;padding:0;width:'+P.pw+'in;'+(multi?'height:auto!important;overflow:visible!important':'height:'+P.ph+'in!important;overflow:hidden!important')+'}#pimg,.pextra{display:block;margin:0;'+sz+';max-width:none;max-height:none;object-fit:fill'+pg+'}}'}
+/* size picker (Settings > Print and Event gallery) */
+function pbOpts(){const v=cfg.paper||'auto';return[['auto','Auto (closest strip size)'],...PSZ.map(z=>[z[0],z[1]]),['exact','Eksaktong sukat ng strip'],['custom','Custom ('+(+cfg.paperW||5)+'×'+(+cfg.paperH||7)+'″)']].map(([k,n])=>'<option value="'+k+'"'+(k==v?' selected':'')+'>'+n+'</option>').join('')}
+function pbSet(v){if(v=='custom'){const t=prompt('Custom paper size sa inches (lapad x taas)',(+cfg.paperW||5)+'x'+(+cfg.paperH||7)),m=t&&t.match(/^\s*([\d.]+)\s*[x×*]\s*([\d.]+)\s*$/i);
+  if(m&&+m[1]>=1&&+m[2]>=1&&+m[1]<=44&&+m[2]<=44){cfg.paperW=+m[1];cfg.paperH=+m[2]}else if(t!==null){toast('Halimbawa ng tamang input: 5x7');v=cfg.paper||'auto'}else v=cfg.paper||'auto'}
+ cfg.paper=v;save();document.querySelectorAll('select.pbsel').forEach(e=>e.innerHTML=pbOpts())}
+document.querySelectorAll('select.pbsel').forEach(e=>e.innerHTML=pbOpts());
 function cover(x,im,dx,dy,dw,dh){const iw=im.videoWidth||im.width,ih=im.videoHeight||im.height,s=Math.max(dw/iw,dh/ih),sw=dw/s,sh=dh/s;x.drawImage(im,(iw-sw)/2,(ih-sh)/2,sw,sh,dx,dy,dw,dh)}
 function filt(p,k){const F=FL[k];if(!F||!Object.keys(F).length)return p;const o=document.createElement('canvas');o.width=p.width;o.height=p.height;const x=o.getContext('2d');x.drawImage(p,0,0);const im=x.getImageData(0,0,o.width,o.height),d=im.data,{s=1,c=1,bri=0,r=0,g=0,bl=0,fade=0}=F;
 for(let i=0;i<d.length;i+=4){let R=d[i],G=d[i+1],B=d[i+2];const l=.3*R+.59*G+.11*B;R=(l+(R-l)*s-128)*c+128+bri+r;G=(l+(G-l)*s-128)*c+128+bri+g;B=(l+(B-l)*s-128)*c+128+bri+bl;if(fade){R+=(255-R)*fade*.5;G+=(255-G)*fade*.5;B+=(255-B)*fade*.5}d[i]=R;d[i+1]=G;d[i+2]=B}
@@ -1678,9 +1705,8 @@ function fil(){$('#fchips').innerHTML=Object.keys(FN).map(k=>`<button class="btn
 function share(){$('#prev').toBlob(async b=>{const f=new File([b],'photobooth.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}}else{$('#bimg').src=URL.createObjectURL(b);$('#big').classList.add('on')}})}
 function prt(){const L=LAY[cfg.layout]||{},pv=$('#prev');let src=pv;
  if(L.up==2){src=document.createElement('canvas');src.width=pv.width*2;src.height=pv.height;const x=src.getContext('2d');x.drawImage(pv,0,0);x.drawImage(pv,pv.width,0)}
- const land=src.width>src.height,pw=land?7:5,ph=land?5:7;let st=$('#pgs');if(!st){st=document.createElement('style');st.id='pgs';document.head.appendChild(st)}
- st.textContent='@page{size:'+pw+'in '+ph+'in;margin:0}@media print{html,body{width:'+pw+'in;height:'+ph+'in!important;overflow:hidden!important}#pimg{width:'+pw+'in;height:'+ph+'in;max-width:none;max-height:none;object-fit:contain}}';
- const im=$('#pimg');im.src=src.toDataURL('image/png');(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(()=>window.print(),120))}
+ const P=pbSheet(src,pbDpi(pv.width,pv.height));pbPageCss(P);
+ const im=$('#pimg');im.src=P.cv.toDataURL('image/png');(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(()=>window.print(),120))}
 
 /* layout design screen */
 function lay(){const t=TS.pe;TS.pe=null;t?TS.lmOpenSaved(t):TS.openLayout()}
@@ -1964,12 +1990,13 @@ function applyUI(){const r=document.documentElement.style;
   const Sb=s<8?s:100;P('--g1',H(h,Sb,11.6));P('--g2',H(h,Sb,6));P('--g3',H(h,Sb,17));P('--g4',H(h+12,Sb*.9,22));P('--gl',H(h,85,74));P('--p1',H(h,S*.8,14));P('--p2',H(h,S*.8,7));
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=H(h,Sb,11.6)}
  else{['--a','--b','--o3','--o4','--acc','--acc2','--onacc','--g1','--g2','--g3','--g4','--gl','--p1','--p2'].forEach(k=>r.removeProperty(k));const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#161616'}
- const t=(id,v,d)=>{const e=$(id);if(e)e.textContent=v||d};t('#mT',cfg.title,'ReciBooth');window.yjTitle&&yjTitle();t('#mS',cfg.sub,'Welcome! Strike a pose and we will print the memory.');t('#mB1 .lb',cfg.lStart,'Start');t('#mB2',cfg.lLay,'Layout design');t('#mB3',cfg.lStu,'Design studio')}
+ const t=(id,v,d)=>{const e=$(id);if(e)e.textContent=v||d};t('#mT',cfg.title,'ReciBooth');window.yjTitle&&yjTitle();t('#mBye',cfg.bye,'HAVE A RECI-DAY!');t('#mS',cfg.sub,'Welcome! Strike a pose and we will print the memory.');t('#mB1 .lb',cfg.lStart,'Start');t('#mB2',cfg.lLay,'Layout design');t('#mB3',cfg.lStu,'Design studio')}
 const inp=(lb,k,d)=>`<div class="rw"><span>${lb}</span><input type="text" value="${esc(cfg[k]||d)}" onchange="cfg['${k}']=this.value;save();TS.ui2()"></div>`;
 const xs=()=>''&&`<div class="sec">Theme colour</div><div class="chips">${['#d32f2f','#ef6c00','#2e7d32','#00838f','#5f6dea','#7b1fa2'].map(c=>`<button class="sw ${cfg.tc==c?'sel':''}" style="background:${c}" aria-label="Theme ${c}" onclick="cfg.tc='${c}';save();TS.ui2();sbody()"></button>`).join('')}<input type="color" value="${cfg.tc||'#5f6dea'}" style="width:60px" onchange="cfg.tc=this.value;save();TS.ui2();sbody()" aria-label="Custom colour"><button class="btn sm" onclick="cfg.tc='';save();TS.ui2();sbody()">Default</button></div><p class="hint">A darker complementary shade is generated automatically (red gives wine red).</p>
 <div class="sec">Menu text</div>${inp('Title','title','ReciBooth')}${inp('Tagline','sub','Welcome! Strike a pose and we will print the memory.')}${inp('Start button','lStart','Start')}
 <div id="tStudio"><div class="sec">Design studio</div><div class="chips"><button class="btn sm" onclick="$('#set').classList.remove('on');TS.list(false)">Open studio</button><button class="btn sm" onclick="TS.exAll()">Export editable layouts</button><label class="btn sm">Import layout<input type="file" accept=".json" multiple hidden onchange="TS.imp(this)"></label></div><p class="hint">Export saves every template as a PNG at its exact canvas size plus a .json with all layers, assets and settings for later editing.</p></div>`;
-const osb=sbody;sbody=function(){osb();$('#sbody').insertAdjacentHTML('beforeend',xs());applyUI();sLayList()};
+const mtx=()=>`<div class="sec">Menu text</div>${inp('Title','title','ReciBooth')}${inp('Footer message','bye','HAVE A RECI-DAY!')}<p class="hint">Leave a box empty to go back to the default text.</p>`;
+const osb=sbody;sbody=function(){osb();$('#sbody').insertAdjacentHTML('beforeend',xs()+mtx());applyUI();sLayList()};
 /* ===== Menu layouts: the two floating cards on the main menu (default = original strips; or any layout, with photos) ===== */
 const MC=(()=>{
  const SL={U:{q:'#mcU',r:'6deg',dl:'.95s',mw:230,mh:400,n:'Upper card'},L:{q:'#mcL',r:'4deg',dl:'.75s',mw:210,mh:380,n:'Lower card'}},ID=['U','L'];
@@ -2253,8 +2280,10 @@ const SEED=(async()=>{try{if(!localStorage.getItem('pb_seed_ticket2')){const a=a
  try{if(!localStorage.getItem('pb_seed_xmas1')){const a=await dbAll();if(!a.some(t=>t.id=='builtin-xmas'))await dbPut(await xmasTpl());localStorage.setItem('pb_seed_xmas1','1')}}catch(e){}
  try{if(!localStorage.getItem('pb_seed_lay2')){const have=new Set((await dbAll()).map(t=>t.id));for(const t of await layoutsV2())if(!have.has(t.id))await dbPut(t);localStorage.setItem('pb_seed_lay2','1')}}catch(e){console.warn('layout seed',e)}
  try{if(!localStorage.getItem('pb_seed_trk2')){const t=(await layoutsV2()).find(x=>x.id=='builtin-track'),a=await dbAll();if(t&&a.some(x=>x.id==t.id))await dbPut(t);localStorage.setItem('pb_seed_trk2','1')}}catch(e){console.warn('track reseed',e)}
- /* self-heal: if no saved layout design with photo slots exists (storage was cleared, or the one-time seed flags are stale), put the built-in layouts back so guests are not left with only the fallback strip */
- try{const a=await dbAll();if(!a.some(t=>t.layers&&t.layers.some(l=>l.type=='slot'))){const have=new Set(a.map(t=>t.id));for(const t of [await ticketTpl(),await xmasTpl(),...await layoutsV2()])if(!have.has(t.id))await dbPut(t)}}catch(e){console.warn('layout reseed',e)}})();
+ /* self-heal missing defaults even when one saved layout remains; never replace existing/custom designs */
+ try{const a=await dbAll(),have=new Set(a.map(t=>t.id)),ids=['builtin-ticket','builtin-xmas','builtin-receipt','builtin-film','builtin-postcard','builtin-wedding','builtin-track','builtin-tracklist'];
+  if(ids.some(id=>!have.has(id)))for(const t of [await ticketTpl(),await xmasTpl(),...await layoutsV2()])if(!have.has(t.id))await dbPut(t)
+ }catch(e){console.warn('layout reseed',e)}})();
 async function pickCards(){await SEED;const tk=++pcT;let all=[];try{all=(await dbAll()).sort((a,b)=>b.t-a.t)}catch(e){}if(tk!==pcT)return;TL=all;const a=all.filter(t=>nSl(t)>0),box=$('#lcards');if(!box)return;if(!a.length){box.innerHTML=`<button class="btn lc" data-k="strip4" onclick="pickLay('strip4')" aria-label="${LAY.strip4.n}"><canvas></canvas><b>${LAY.strip4.n}</b><span class="hint" style="margin:0">${LAY.strip4.shots} photos</span></button>`;drawLp();return}
  box.querySelectorAll('[data-tid]').forEach(e=>e.remove());box.insertAdjacentHTML('beforeend',a.map(t=>`<button class="btn lc" data-tid="${t.id}" onclick="TS.use('${t.id}')" aria-label="${esc(t.name)}"><canvas></canvas><b>${esc(t.name)}</b><span class="hint" style="margin:0">${nSl(t)} photos</span></button>`).join(''));
  for(const t of a){await ensure(t);if(tk!==pcT)return;const cv=box.querySelector(`[data-tid="${t.id}"] canvas`);if(!cv)continue;const k=Math.min(1,700/Math.max(t.W,t.H));cv.width=Math.round(t.W*k);cv.height=Math.round(t.H*k);const x=cv.getContext('2d');x.scale(k,k);draw(x,t,null,false,null)}}
@@ -2276,7 +2305,7 @@ api.save=async type=>{const src=$('#prev'),c=document.createElement('canvas');c.
 /* kiosk integration: template choice, slot loading, photo assignment, final render */
 const os=startFlow;
 api.classic=()=>{if(cfg.layout=='tpl')cfg.layout=prevL;save();os()};
-api.use=async id=>{let t=TL.find(x=>x.id==id);if(!t)try{t=(await dbAll()).find(x=>x.id==id)}catch(e){}if(!t)return toast('Design not found');normOrd(t);const n=nSl(t);if(!n)return toast('This design has no photo slots');await ensure(t);cur=t;if(cfg.layout!='tpl')prevL=cfg.layout;LAY.tpl={n:t.name,shots:n,c:1,sw:1,sh:1,pad:0,gap:0,foot:0,dbl:t.layers.some(l=>l.type=='slot'&&l.rep)?1:0};cfg.layout='tpl';go('people')};
+api.use=async id=>{let t=TL.find(x=>x.id==id);if(!t)try{t=(await dbAll()).find(x=>x.id==id)}catch(e){}if(!t)return toast('Design not found');normOrd(t);const n=nSl(t);if(!n)return toast('This design has no photo slots');await ensure(t);cur=t;if(cfg.layout!='tpl')prevL=cfg.layout;LAY.tpl={n:t.name,dpi:t.dpi,shots:n,c:1,sw:1,sh:1,pad:0,gap:0,foot:0,dbl:t.layers.some(l=>l.type=='slot'&&l.rep)?1:0};cfg.layout='tpl';go('people')};
 const oc=compose;compose=function(cv,photos,fk,rf,rm){if(cfg.layout!='tpl'||!cur)return oc(cv,photos,fk,rf,rm);
  if(Object.keys(cur.assets).some(k=>!IM[k]))ensure(cur).then(redraw);
  cv.width=cur.W;cv.height=cur.H;const hasRep=cur.layers.some(l=>l.type=='slot'&&l.rep);{let qu=null;try{qu=S&&S.qrUrl||null}catch(e){}
@@ -2436,9 +2465,8 @@ if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.med
 </script>
 <script>
 /* Phase 2: Event Gallery (reopen, recover, reprint with copies, export, delete) */
-function printC(cv,n){let src=cv;if(cv.width<700&&cv.height>cv.width*2){src=document.createElement('canvas');src.width=cv.width*2;src.height=cv.height;const x=src.getContext('2d');x.drawImage(cv,0,0);x.drawImage(cv,cv.width,0)}
- const land=src.width>src.height,pw=land?7:5,ph=land?5:7;let st=$('#pgs');if(!st){st=document.createElement('style');st.id='pgs';document.head.appendChild(st)}
- st.textContent='@page{size:'+pw+'in '+ph+'in;margin:0}@media print{html,body{width:'+pw+'in;height:auto!important;overflow:visible!important}#pimg,.pextra{display:block;width:'+pw+'in;height:'+ph+'in;max-width:none;max-height:none;object-fit:contain;break-after:page;page-break-after:always}}';
+function printC(cv,n){let src=cv;const dpi=pbDpi(cv.width,cv.height);if(cv.width<700&&cv.height>cv.width*2){src=document.createElement('canvas');src.width=cv.width*2;src.height=cv.height;const x=src.getContext('2d');x.drawImage(cv,0,0);x.drawImage(cv,cv.width,0)}
+ const P=pbSheet(src,dpi);src=P.cv;pbPageCss(P,true);
  src.toBlob(b=>{const u=URL.createObjectURL(b),im=$('#pimg');document.querySelectorAll('.pextra').forEach(e=>e.remove());im.src=u;let last=im;for(let i=1;i<n;i++){const c=document.createElement('img');c.className='pextra';c.src=u;last.after(c);last=c}im.style.breakAfter='';last.style.breakAfter='auto';
   (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(()=>window.print(),150))},'image/png')}
 addEventListener('afterprint',()=>document.querySelectorAll('.pextra').forEach(e=>e.remove()));
@@ -2453,13 +2481,13 @@ async function draw(){const e=$('#gEv').value,v=L.filter(r=>e=='*'||r.event==e),
  $('#gInfo').textContent=v.length+' session'+(v.length==1?'':'s')+(un?' · '+un+' unfinished (open one to recover it)':'');
  $('#gGrid').innerHTML=v.length?v.map(r=>`<div class="tc" data-id="${r.id}" onclick="GAL.open('${r.id}')" role="button" tabindex="0"><img alt="" ${r.th?'src="'+r.th+'"':''}><b>${fmt(r.t)}</b><small>${escH(r.event)} · ${escH(r.layout||'')}</small><small>${r.status=='final'?'Finished':'Unfinished'}</small></div>`).join(''):'<p class="hint">No saved sessions for this event yet.</p>';
  for(const r of v){if(my!=tok)return;if(r.th)continue;const t=await thumb(r);if(t&&my==tok){r.th=t;PB.setTh(r.id,t);const im=document.querySelector('#gGrid [data-id="'+r.id+'"] img');if(im)im.src=t}}}
-function ctl(){$('#gPrint').disabled=$('#gSave').disabled=!cur.fin;$('#gCp').textContent=cp;$('#gRe').textContent=cur.fin?'Reopen and edit':'Recover session'}
+function ctl(){const portable=cfg.printerMode==='portable';if(portable)cp=1;$('#gPrint').disabled=$('#gSave').disabled=!cur.fin;$('#gCp').textContent=cp;$('#gdet .st').querySelectorAll('button').forEach(b=>b.disabled=portable);$('#gCp').parentElement.title=portable?'Portable printer prints one copy per job.':'';$('#gRe').textContent=cur.fin?'Reopen and edit':'Recover session'}
 async function open(id){const r=L.find(x=>x.id==id);if(!r)return;cur=r;cp=1;const bs=await PB.blobs(id);cur.fin=fin0(bs);cur.raws=raws0(bs);const b=cur.fin||cur.raws[0];if(url)URL.revokeObjectURL(url);url=b?URL.createObjectURL(b.blob):'';
  $('#gImg').src=url;$('#gTit').textContent=fmt(r.t)+' · '+r.event;$('#gMeta').textContent=(r.layout||'')+' · '+cur.raws.length+' photo'+(cur.raws.length==1?'':'s')+(cur.fin?'':' · no final strip yet');$('#gdet').classList.add('on');ctl()}
 function close(){$('#gdet').classList.remove('on');$('#gImg').removeAttribute('src');if(url)URL.revokeObjectURL(url);url=null}
 return{load,draw,open,close,
- cp(d){cp=Math.min(20,Math.max(1,cp+d));ctl()},
- async print(){if(!cur.fin)return;printC(await bmp(cur.fin.blob),cp)},
+ cp(d){cp=cfg.printerMode==='portable'?1:Math.min(20,Math.max(1,cp+d));ctl()},
+ async print(){if(!cur.fin)return;const image=await bmp(cur.fin.blob);if(cfg.printerMode==='portable'){cp=1;ctl();if(typeof KD==='undefined'||!KD.galleryPortablePrint)return toast('Portable printer service is not ready.');await KD.galleryPortablePrint(image);return}printC(image,cp)},
  save(){if(cur.fin)dl(cur.fin.blob,fn(cur)+'_strip.jpg')},
  async raw(){if(!cur.raws.length)return toast('No RAW photos found');const f=[],all=(await PB.blobs(cur.id)).filter(b=>b.kind=='raw');for(const x of PB.lay(all))f.push({n:x.p.replace(/^RAW\//,''),d:new Uint8Array(await x.b.blob.arrayBuffer())});dl(PB._zip(f),fn(cur)+'_RAW.zip')},
  async reopen(){const r=cur,rs=cur.raws;if(!rs.length)return toast('No RAW photos to reopen');toast('Loading photos…');const shots=[];for(const b of rs){const c=gradeCv(await bmp(b.blob));c.__sv=1;shots.push(c)}
@@ -2685,15 +2713,15 @@ addEventListener('online',()=>mailFlush());setInterval(mailFlush,60000);setTimeo
 const KEY='pbPrint',esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
 clone=o=>JSON.parse(JSON.stringify(o)),clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),r2=v=>Math.round(v*100)/100,
 nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),tb=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
-const PAPER={'4R':{w:101.6,h:152.4,s:'4 × 6 in'},'5R':{w:127,h:177.8,s:'5 × 7 in'},A4:{w:210,h:297,s:'210 × 297 mm'},A5:{w:148,h:210,s:'148 × 210 mm'},custom:{s:'Any size'}};
+const PAPER={auto:{w:127,h:177.8,s:'Sukat ng strip'},...Object.fromEntries(PSZ.map(z=>[z[0],{w:+(z[2]*25.4).toFixed(1),h:+(z[3]*25.4).toFixed(1),s:z[1].split(' · ').pop()}])),custom:{s:'Any size'}};
 const QUAL={draft:['Draft',150],normal:['Normal',300],high:['High',450],best:['Best',600]};
 const MEDIA=[['photo-gloss','Photo paper, glossy'],['photo-lustre','Photo paper, lustre / satin'],['photo-matte','Photo paper, matte'],['plain','Plain paper'],['card','Card stock']];
 const DTYPE=[['any','Any printer'],['inkjet','Inkjet'],['dyesub','Dye-sublimation'],['laser','Laser'],['thermal','Thermal']];
-const DD={name:'New print design',paper:'5R',cw:127,ch:177.8,unit:'mm',orient:'auto',borderless:true,bleed:1.5,src:'strip4',dup:1,fit:'fill',scale:100,zoom:100,crop:{l:0,r:0,t:0,b:0},margin:[6,6,6,6],mlink:true,ah:'center',av:'center',dx:0,dy:0,px:0,py:0,safe:3};
-const DV={name:'New printer',model:'',type:'any',quality:'high',media:'photo-gloss',color:'color',minMargin:3,borderless:false,papers:['4R','5R','A4','A5','custom']};
+const DD={name:'New print design',paper:'auto',cw:127,ch:177.8,unit:'mm',orient:'auto',borderless:true,bleed:1.5,src:'strip4',dup:1,fit:'fill',scale:100,zoom:100,crop:{l:0,r:0,t:0,b:0},margin:[6,6,6,6],mlink:true,ah:'center',av:'center',dx:0,dy:0,px:0,py:0,safe:3};
+const DV={name:'New printer',model:'',type:'any',quality:'high',media:'photo-gloss',color:'color',minMargin:3,borderless:false,papers:[...PSZ.map(z=>z[0]),'custom']};
 const BD=[
- {...DD,id:'bd-5r',builtin:1,name:'5R borderless · kiosk strips'},
- {...DD,id:'bd-5r-half',builtin:1,name:'5R borderless · single strips 2-up',src:'solo4',dup:2},
+ {...DD,id:'bd-5r',builtin:1,name:'Auto size borderless · kiosk strips'},
+ {...DD,id:'bd-5r-half',builtin:1,name:'Auto size borderless · single strips 2-up',src:'solo4',dup:2},
  {...DD,id:'bd-4r',builtin:1,name:'4R borderless · single photo',paper:'4R',cw:101.6,ch:152.4,src:'single'},
  {...DD,id:'bd-a4',builtin:1,name:'A4 with margins · 2×2 grid',paper:'A4',cw:210,ch:297,src:'grid4',borderless:false,fit:'fit',margin:[12,12,12,12]}];
 const BV=[
@@ -2704,7 +2732,7 @@ const TPL=[['Dye-sublimation photo printer (4R / 5R)',{type:'dyesub',media:'phot
  ['Office laser / inkjet (plain paper)',{type:'laser',media:'plain',quality:'normal',minMargin:4.2,borderless:false,papers:['A4','A5','custom']}]];
 
 function cleanD(o){o=o||{};const d=Object.assign(clone(DD),o);d.crop=Object.assign({l:0,r:0,t:0,b:0},o.crop||{});['l','r','t','b'].forEach(k=>d.crop[k]=clamp(+d.crop[k]||0,0,45));
- d.margin=Array.isArray(o.margin)&&o.margin.length==4?o.margin.map(v=>clamp(+v||0,0,100)):[6,6,6,6];if(!PAPER[d.paper])d.paper='5R';
+ d.margin=Array.isArray(o.margin)&&o.margin.length==4?o.margin.map(v=>clamp(+v||0,0,100)):[6,6,6,6];if(!PAPER[d.paper])d.paper='auto';
  d.cw=clamp(+d.cw||127,30,600);d.ch=clamp(+d.ch||177.8,30,600);d.scale=clamp(+d.scale||100,10,400);d.zoom=clamp(+d.zoom||100,100,400);d.bleed=clamp(+d.bleed||0,0,5);
  ['dx','dy','px','py'].forEach(k=>d[k]=clamp(+d[k]||0,-600,600));d.safe=clamp(+d.safe||0,0,30);d.dup=d.dup==2?2:1;if(!['fill','fit','custom','stretch'].includes(d.fit))d.fit='fill';
  if(!['portrait','landscape','auto'].includes(d.orient))d.orient='auto';if(!['left','center','right'].includes(d.ah))d.ah='center';if(!['top','center','bottom'].includes(d.av))d.av='center';
@@ -2741,7 +2769,8 @@ async function loadArt(){const t=++artTok;ART=null;live();let a=null;try{a=await
 /* ---------- geometry: everything in millimetres ---------- */
 function paperMM(d,ar){const p=d.paper=='custom'?[d.cw,d.ch]:[PAPER[d.paper].w,PAPER[d.paper].h],a=Math.min(p[0],p[1]),b=Math.max(p[0],p[1]);
  return d.orient=='landscape'?[b,a]:d.orient=='portrait'?[a,b]:(ar>1?[b,a]:[a,b])}
-function geomOf(A,d,v){const ar=A.width/A.height,[PW,PH]=paperMM(d,ar),bl=d.borderless,bleed=bl?d.bleed:0,hw=v.minMargin||0;let B,mEff=null;
+function autoPaper(A,d){if(d.paper!='auto')return d;const p=pbPick(A.width,A.height);return{...d,paper:'custom',cw:p.pw*25.4,ch:p.ph*25.4}}
+function geomOf(A,d,v){const ar=A.width/A.height,[PW,PH]=paperMM(autoPaper(A,d),ar),bl=d.borderless,bleed=bl?d.bleed:0,hw=v.minMargin||0;let B,mEff=null;
  if(bl)B={x:-bleed,y:-bleed,w:PW+2*bleed,h:PH+2*bleed};
  else{mEff=d.margin.map(m=>Math.max(m,hw));B={x:mEff[3],y:mEff[0],w:Math.max(1,PW-mEff[1]-mEff[3]),h:Math.max(1,PH-mEff[0]-mEff[2])}}
  const c=d.crop,sx=A.width*c.l/100,sy=A.height*c.t/100,sw=Math.max(1,A.width*(1-(c.l+c.r)/100)),sh=Math.max(1,A.height*(1-(c.t+c.b)/100));let fw,fh;
@@ -2759,8 +2788,8 @@ function renderSheet(A,d,v,dpi){const g=geomOf(A,d,v),k=dpi/25.4,cv=document.cre
  const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);paintArt(x,g,0,0,k,A,true);return{cv,g}}
 
 /* ---------- checks ---------- */
-function checks(g,d,v,note){d=d||W;v=v||V;const NOTE=note===undefined?artNote:note;const o=[],add=(lv,t)=>o.push({lv,t}),pn=d.paper=='custom'?'custom':d.paper;
- if(!v.papers.includes(pn))add('warn',`"${v.name}" is not set up for ${pn=='custom'?'custom-size':pn} paper. Add it under Supported papers or pick another printer.`);else add('ok',`${pn=='custom'?'Custom size':pn} paper is supported by this printer.`);
+function checks(g,d,v,note){d=d||W;v=v||V;const NOTE=note===undefined?artNote:note;const o=[],add=(lv,t)=>o.push({lv,t}),pn=d.paper=='auto'?(ART?pbPick(ART.width,ART.height).key:'5R'):d.paper;
+ if(pn!='exact'&&!v.papers.includes(pn))add('warn',`"${v.name}" is not set up for ${pn=='custom'?'custom-size':pn} paper. Add it under Supported papers or pick another printer.`);else add('ok',`${pn=='custom'?'Custom size':pn} paper is supported by this printer.`);
  if(d.borderless){if(!v.borderless)add('warn',`"${v.name}" does not print edge-to-edge. It will leave about ${r2(Math.max(v.minMargin,3))} mm of white at each edge. Turn Borderless off or choose a borderless printer.`);
   else add('ok',`Edge-to-edge printing. The photo runs ${r2(d.bleed)} mm past every paper edge so the trim leaves no white line.`);
   if(!g.covers)add('bad','White edges will print: the photo does not reach all four paper edges. Use Fill, raise Scale or Zoom, or re-centre it.');
@@ -2862,11 +2891,11 @@ function tabPrinter(){const u=W.unit=='in',mn=u?1.2:30,mx=u?24:600;
  ${sel('V.type','Printer type',DTYPE)}${sel('V.quality','Print quality',Object.entries(QUAL).map(([k,a])=>[k,`${a[0]} · ${a[1]} dpi`]))}${sel('V.media','Paper type loaded',MEDIA)}${sel('V.color','Colour mode',[['color','Colour'],['gray','Greyscale']])}
  ${sl('V.minMargin','Min. margin',0,15,.1,'mm')}<p class="psub">Smallest unprintable edge the printer leaves when it is not printing borderless.</p>
  ${sw('V.borderless','Printer supports borderless')}
- <div class="pr"><label>Supported papers</label><div class="pch">${Object.keys(PAPER).map(p=>`<button class="btn sm ${V.papers.includes(p)?'sel':''}" data-act="pap" data-p="${p}">${p=='custom'?'Custom':p}</button>`).join('')}</div></div>
+ <div class="pr"><label>Supported papers</label><div class="pch">${Object.keys(PAPER).filter(p=>p!='auto').map(p=>`<button class="btn sm ${V.papers.includes(p)?'sel':''}" data-act="pap" data-p="${p}">${p=='custom'?'Custom':p}</button>`).join('')}</div></div>
  <div class="pch" style="margin-top:6px"><button class="btn sm pri" data-act="save-v">${V.id=='new'||(findV(store.act.v)&&findV(store.act.v).builtin)?'Save as new printer…':'Save printer'}</button>${findV(store.act.v)&&!findV(store.act.v).builtin?'<button class="btn sm" data-act="saveas-v">Save as new…</button>':''}</div>
  <div class="pr"><label>Add a printer from a template</label><select data-act="tpl-pick"><option value="">Choose a template…</option>${TPL.map((t,i)=>`<option value="${i}">${esc(t[0])}</option>`).join('')}</select></div>
  <div class="psec">Paper</div>
- <div class="pch">${Object.keys(PAPER).map(p=>`<button class="btn sm pp ${W.paper==p?'sel':''}" data-act="paper" data-p="${p}">${p=='custom'?'Custom':p}<small>${PAPER[p].s}</small></button>`).join('')}</div>
+ <div class="pch">${Object.keys(PAPER).map(p=>`<button class="btn sm pp ${W.paper==p?'sel':''}" data-act="paper" data-p="${p}">${p=='custom'?'Custom':p=='auto'?'Auto':p}<small>${PAPER[p].s}</small></button>`).join('')}</div>
  ${W.paper=='custom'?`<div class="pr"><label>Custom size</label><div class="pch" style="flex-wrap:nowrap;align-items:center"><input type="number" data-k="W.cw" data-u="len" min="${mn}" max="${mx}" step="${u?.05:1}" aria-label="Width"><span>×</span><input type="number" data-k="W.ch" data-u="len" min="${mn}" max="${mx}" step="${u?.05:1}" aria-label="Height"><select data-k="W.unit" data-r="1" style="width:84px"><option value="mm">mm</option><option value="in">in</option></select></div></div>`:''}
  <div class="pr"><label>Orientation</label><div class="pch">${chip('W.orient','portrait','Portrait',W.orient)}${chip('W.orient','landscape','Landscape',W.orient)}${chip('W.orient','auto','Auto (match photo)',W.orient)}</div></div>
  ${sw('W.borderless','Borderless (edge to edge)')}${W.borderless?sl('W.bleed','Bleed',0,5,.1,'mm')+'<p class="psub">How far the photo runs past each paper edge. Printers trim or shift slightly, so 1.5 mm avoids white slivers.</p>':''}
@@ -3014,7 +3043,7 @@ function mount(){if($('#pcs'))return;const d=document.createElement('div');d.id=
   else if(a=='tab'){UI.tab=b.dataset.n;ui();$('#pcsSide').scrollTop=0}
   else if(a=='tg'){UI[b.dataset.k]=!UI[b.dataset.k];b.classList.toggle('sel',UI[b.dataset.k]);live()}
   else if(a=='set'){const v=b.dataset.n!=null?+b.dataset.n:b.dataset.v;if(b.dataset.k=='W.fit'&&v=='custom'&&W.fit!='custom'&&ART){const g0=geomOf(ART,W,V),kf=Math.min(g0.B.w/g0.sw,g0.B.h/g0.sh);W.scale=r2(clamp(g0.fw/(g0.sw*kf)*100,10,400))}put(b.dataset.k,v);after(b.dataset.k);ui();live()}
-  else if(a=='paper'){const p=b.dataset.p;W.paper=p;if(p!='custom'){W.cw=PAPER[p].w;W.ch=PAPER[p].h}ui();live()}
+  else if(a=='paper'){const p=b.dataset.p;W.paper=p;if(p!='custom'&&p!='auto'){W.cw=PAPER[p].w;W.ch=PAPER[p].h}ui();live()}
   else if(a=='pap'){const p=b.dataset.p,i=V.papers.indexOf(p);if(i<0)V.papers.push(p);else V.papers.splice(i,1);ui();live()}
   else if(a=='recenter'){W.ah='center';W.av='center';W.dx=W.dy=0;W.px=W.py=0;ui();live()}
   else if(a=='reset'){Object.assign(W,{fit:'fill',scale:100,zoom:100,ah:'center',av:'center',dx:0,dy:0,px:0,py:0,crop:{l:0,r:0,t:0,b:0}});vfit();ui()}
@@ -3081,7 +3110,7 @@ function mountPV(){if($('#ppv'))return;const d=document.createElement('div');d.i
   else if(k=='q')PV.v.quality=t.value;else if(k=='c')PV.v.color=t.value;pvAll()})}
 function pvScale(g){const st=$('#pvStage'),fit=Math.max(.05,Math.min((st.clientWidth-42)/(g.PW*PXMM),(st.clientHeight-42)/(g.PH*PXMM)));return PV.zoom=='fit'?fit:PV.zoom}
 function pvZoom(f){const g=pvGeom();PV.zoom=clamp(pvScale(g)*f,.1,4);pvAll()}
-function pvAll(){if(!PV)return;const g=pvGeom(),d=PV.d,v=PV.v,pn=d.paper=='custom'?'Custom':d.paper;
+function pvAll(){if(!PV)return;const g=pvGeom(),d=PV.d,v=PV.v,pn=d.paper=='custom'?'Custom':d.paper=='auto'?'Auto':d.paper;
  $('#pvPills').innerHTML=`<span class="pl">Paper <b>${pn} · ${r2(g.PW)} × ${r2(g.PH)} mm</b></span><span class="pl"><b>${g.PW>g.PH?'Landscape':'Portrait'}</b> · ${d.borderless?'Borderless':'With margins'}</span>`+(PV.guest?'':`<span class="pl">Printer <b>${esc(v.name)}</b></span>`);
  $('#pvAct').innerHTML=(PV.guest?(PV.from=='app'?'<button class="btn sm" data-va="opts">Options</button>':''):'<button class="btn sm" data-va="png">Save PNG</button><button class="btn sm" data-va="pdf">Save PDF</button>')+`<button class="btn sm" data-va="cancel">${PV.from=='studio'?'Back to studio':'Cancel'}</button><button class="btn sm pri" data-va="print">Print${PV.copies>1?' '+PV.copies+' copies':''}</button>`;
  $$('#pvAct .btn').forEach(b=>b.disabled=PV.busy);
@@ -3114,14 +3143,15 @@ function pvLayout(g){const s=pvScale(g),p=$('#pvPaper'),w=g.PW*PXMM*s,h=g.PH*PXM
 /* ---------- Settings integration: a "Print" tab ---------- */
 if(typeof STABS!='undefined'&&!STABS.some(t=>t[0]=='Print'))STABS.splice(Math.max(0,STABS.length-1),0,['Print',['Print Configuration Studio']]);
 const cardHtml=()=>{const d=findD(store.act.d)||BD[0],v=findV(store.act.v)||BV[0],on=store.opts.preview;
- return `<div class="sec">Print Configuration Studio</div><div class="rw"><span class="hint">Set up paper, layout and printer profiles for photo prints. It works with any printer: until one is connected it uses the system print dialog.</span><button class="btn sm pri" onclick="PCS.open()">Open studio</button></div>
+ return `<div class="sec">Paper size</div><div class="rw"><span>Print size (always full bleed)</span><select class="pbsel" aria-label="Paper size" onchange="pbSet(this.value)">${pbOpts()}</select></div>
+ <div class="sec">Print Configuration Studio</div><div class="rw"><span class="hint">Set up paper, layout and printer profiles for photo prints. It works with any printer: until one is connected it uses the system print dialog.</span><button class="btn sm pri" onclick="PCS.open()">Open studio</button></div>
  <div class="rw"><span>Print design</span><b style="font-weight:600;text-align:right">${esc(d.name)}</b></div><div class="rw"><span>Printer device</span><b style="font-weight:600;text-align:right">${esc(v.name)}</b></div>
  <div class="rw"><span>Show print preview before printing</span><button class="btn sm ${on?'sel':''}" onclick="PCS.setOpt('preview',${!on})">${on?'On':'Off'}</button></div>
  <p class="hint">When On, the Print buttons first open the Print preview screen and print with the active design and printer above. When Off, printing works exactly as before. ${store.designs.length} saved design${store.designs.length==1?'':'s'}, ${store.devices.length} saved printer${store.devices.length==1?'':'s'}.</p>`};
 {const _s=sbody;sbody=function(){_s();try{const p=document.querySelector('#sbody .spane[data-t="Print"]');if(p)p.innerHTML=cardHtml()}catch(e){console.warn(e)}}}
 /* Opt-in: route the existing Print buttons through the preview. Off by default, so nothing changes until it is switched on. */
 {const _p=window.prt;if(typeof _p=='function')window.prt=function(){const pv=$('#prev');if(!store.opts.preview||!pv||!pv.width)return _p.apply(this,arguments);const L=LAY[cfg.layout]||{};openPreview({base:copyC(pv),up2:L.up==2,from:'app'})}}
-if(typeof GAL!='undefined'&&typeof GAL.print=='function'){const _g=GAL.print;GAL.print=async function(){const im=$('#gImg');if(!store.opts.preview||!im||!im.src||!im.naturalWidth)return _g.apply(this,arguments);const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);openPreview({base:c,up2:c.width<700&&c.height>c.width*2,copies:parseInt($('#gCp').textContent)||1,from:'app'})}}
+if(typeof GAL!='undefined'&&typeof GAL.print=='function'){const _g=GAL.print;GAL.print=async function(){if(cfg.printerMode==='portable')return _g.apply(this,arguments);const im=$('#gImg');if(!store.opts.preview||!im||!im.src||!im.naturalWidth)return _g.apply(this,arguments);const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);openPreview({base:c,up2:c.width<700&&c.height>c.width*2,copies:parseInt($('#gCp').textContent)||1,from:'app'})}}
 window.PCS={open,close,preview:(src,o)=>openPreview({...(o||{}),base:src}),closePreview:pvClose,setOpt:(k,v)=>{store.opts[k]=v;persist();if(typeof keepS=='function'&&$('#set').classList.contains('on'))keepS()},getOpt:k=>store.opts[k],active:()=>({design:clone(findD(store.act.d)||BD[0]),device:clone(findV(store.act.v)||BV[0])}),renderSheet:(A,d,v,dpi)=>renderSheet(A,d||W,v||V,dpi||300),geometry:(A,d,v)=>geomOf(A,d||W,v||V)};
 })();
 </script>
@@ -3308,31 +3338,50 @@ const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.re
 async function printJob(){
  const L=LAY[cfg.layout]||{},pv=$('#prev');let src=pv;
  if(L.up==2){src=document.createElement('canvas');src.width=pv.width*2;src.height=pv.height;const x=src.getContext('2d');x.drawImage(pv,0,0);x.drawImage(pv,pv.width,0)}
+ const P=pbSheet(src,pbDpi(pv.width,pv.height));src=P.cv;
+ if(cfg.printerMode==='portable'){
+  if(!window.pbBlePrinter||!window.pbBlePrinter.printImage)throw new Error('Portable printer driver is not loaded. Restart the updated ReciBooth app.');
+  if(!window.pbBlePrinterConnection||!window.pbBlePrinterConnection.server.connected)throw new Error('MXW01 is not connected. Open Settings > Print and use Connect / Switch device.');
+  show(SPIN+'<h2>Sending to '+E(cfg.blePrinterName||'MXW01')+'…</h2><p>Keep the printer powered on.</p>');
+  try{await window.pbBlePrinter.printImage(src,cfg.blePrintQuality||'graphics',cfg.blePaperType||'continuous',cfg.blePrintDensity||'normal')}catch(e){throw e}
+  return}
  if(window.pbPrint&&window.pbPrint.print){let r;show(SPIN+'<h2>Checking printer…</h2>');try{const st=await window.pbPrint.status(cfg.printerName||'');if(!st.ok)throw new Error('Printer not ready: '+st.text)}catch(e){throw new Error(String(e.message||e).replace(/^Error: /,'')||'Cannot read the printer status.')}
-  show(SPIN+'<h2>Printing your photos…</h2><p>Please wait</p>');try{r=await window.pbPrint.print({printer:cfg.printerName||'',data:src.toDataURL('image/png'),w:src.width,h:src.height,copies:1})}catch(e){throw new Error('Cannot reach the printer service.')}
+  show(SPIN+'<h2>Printing your photos…</h2><p>Please wait</p>');try{r=await window.pbPrint.print({printer:cfg.printerName||'',data:src.toDataURL('image/png'),w:src.width,h:src.height,copies:1,paper:P.key,paperWidthIn:P.pw,paperHeightIn:P.ph,bleed:true})}catch(e){throw new Error('Cannot reach the printer service.')}
   if(!r||!r.ok)throw new Error((r&&r.error)||'The printer did not accept the job.');return}
  if(cfg.printUrl){const blob=await new Promise(r=>src.toBlob(r,'image/png'));let j;
-  try{const r=await fetch(cfg.printUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:cfg.mailKey||'',copies:1,name:'photobooth-strip.png',type:'image/png',data:await b64(blob)})});j=await r.json()}
+  try{const r=await fetch(cfg.printUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:cfg.mailKey||'',copies:1,paper:P.key,paperWidthIn:P.pw,paperHeightIn:P.ph,name:'photobooth-strip.png',type:'image/png',data:await b64(blob)})});j=await r.json()}
   catch(e){throw new Error('Cannot reach the print service. Check that it is running.')}
   if(!j||!j.ok)throw new Error((j&&j.error)||'The printer did not accept the job.');return}
- const land=src.width>src.height,pw=land?7:5,ph=land?5:7;let st=$('#pgs');if(!st){st=document.createElement('style');st.id='pgs';document.head.appendChild(st)}
- st.textContent='@page{size:'+pw+'in '+ph+'in;margin:0}@media print{html,body{width:'+pw+'in;height:'+ph+'in!important;overflow:hidden!important}#pimg{width:'+pw+'in;height:'+ph+'in;max-width:none;max-height:none;object-fit:contain}}';
+ pbPageCss(P);
  const im=$('#pimg');im.src=src.toDataURL('image/png');try{await im.decode()}catch(e){}await SP(150);
  let t0=0;const el=await new Promise((res,rej)=>{let d=0;const fin=f=>v=>{if(d)return;d=1;clearTimeout(to);removeEventListener('afterprint',ap);f(v)},ok=fin(res),no=fin(rej),ap=()=>ok(Date.now()-t0),to=setTimeout(()=>no(new Error('The printer did not respond. Check that it is on, has paper and is connected.')),30000);
   addEventListener('afterprint',ap);t0=Date.now();try{window.print()}catch(e){no(e)}});return el>1500?{confirm:1}:null}
 async function printStep(){for(;;){show(SPIN+'<h2>Printing your photos…</h2><p>Please wait</p>');
  try{const pr=await printJob();if(pr&&pr.confirm){const c=await ask('<div class="kdi">?</div><h2>Did your photos start printing?</h2><p>If you cancelled the print window, tap "No, print again".</p>'+tmr(30),['Yes, it is printing','No, print again'],30);if(c===1)continue;if(c!==0)return{ok:false,err:'Printing was cancelled.'}}show('<div class="kdi">&#10003;</div><h2>Sent to the printer</h2>');await SP(1400);return{ok:true}}
- catch(e){const a=await ask('<div class="kdi">!</div><h2>Printer problem</h2><p>'+E(e.message||e)+'</p>'+tmr(30),['Try again','Close'],30);if(a!==0)return{ok:false,err:e.message||String(e)}}}}
+ catch(e){if(e.uncertain){await ask('<div class="kdi">!</div><h2>Print result uncertain</h2><p>'+E(e.message||e)+'</p><p>Check the printer output before starting another copy.</p>',['Close']);return{ok:false,err:e.message||String(e),uncertain:true}}
+ const a=await ask('<div class="kdi">!</div><h2>Printer problem</h2><p>'+E(e.message||e)+'</p>'+tmr(30),['Try again','Close'],30);if(a!==0)return{ok:false,err:e.message||String(e)}}}}
 async function emailStep(){if(S.email)return;const secs=Math.max(10,cfg.mailSecs||30);let n=secs;const dn=()=>document.getElementById('dlgNo'),lab=()=>{const b=dn();if(b)b.textContent='Skip ('+n+')'},d=document.getElementById('dlg'),rst=()=>{n=secs;lab()};
  const p=mailPrompt(true);lab();d.addEventListener('pointerdown',rst,true);
  const t=setInterval(()=>{n--;lab();if(n<=0){clearInterval(t);const b=dn();if(b)b.click()}},1000);
  try{await p}finally{clearInterval(t);d.removeEventListener('pointerdown',rst,true);const b=dn();if(b)b.textContent='Cancel'}}
+async function galleryPortablePrint(image){
+ if(busy){toast('A print job is already running.');return false}busy=1;
+ try{
+  if(!window.pbBlePrinter||!window.pbBlePrinter.printImage)throw new Error('Portable printer driver is not loaded. Restart the updated ReciBooth app.');
+  if(!window.pbBlePrinterConnection||!window.pbBlePrinterConnection.server.connected)throw new Error('MXW01 is not connected. Open Settings > Print and use Connect / Switch device.');
+  show(SPIN+'<h2>Sending to '+E(cfg.blePrinterName||'MXW01')+'…</h2><p>One copy · keep the printer powered on.</p>');
+  await window.pbBlePrinter.printImage(image,cfg.blePrintQuality||'graphics',cfg.blePaperType||'continuous',cfg.blePrintDensity||'normal');
+  show('<div class="kdi">&#10003;</div><h2>Sent to the portable printer</h2>');await SP(1200);return true
+ }catch(e){const msg=E(e.message||e);if(e.uncertain)await ask('<div class="kdi">!</div><h2>Print result uncertain</h2><p>'+msg+'</p><p>Check the printer output before starting another copy.</p>',['Close']);else await ask('<div class="kdi">!</div><h2>Printer problem</h2><p>'+msg+'</p><p>Your saved photo is still in the Event gallery.</p>',['Close']);return false}
+ finally{busy=0;hide()}
+}
 async function sendMail(){try{const m=await mailBuild();let ok=false;if(cfg.mailUrl&&navigator.onLine){try{await mailPost(m);ok=true}catch(e){console.warn('mail',e)}}if(!ok)await mailQSet([...await mailQ(),m]);return ok}catch(e){console.warn(e);return false}}
 function qrBlock(){try{if(!S.qrUrl)return'';return'<div style="display:flex;flex-direction:column;align-items:center;gap:1.2vmin"><img alt="QR code to download your photos" src="'+QRX.img(S.qrUrl,420)+'" style="width:min(230px,34vh);height:min(230px,34vh);border-radius:12px;image-rendering:pixelated"><p><b>Scan to download your photos</b></p><p style="font-size:1.9vmin;opacity:.7">Colored and black &amp; white versions, available for 8 hours</p>'+(window.QRQ&&QRQ.busy(S.qrUrl)?'<p style="font-size:1.9vmin;opacity:.7">Your photos are still uploading. If the page is not ready, wait a few seconds and refresh.</p>':'')+'</div>'}catch(e){console.warn('QR screen',e);return''}}
 async function finalStep(r,mp,em){show(SPIN+'<h2>Finishing up…</h2>');const ms=await mp,qb=qrBlock(),ds=qb?Math.max(cfg.doneSecs||10,20):(cfg.doneSecs||10),
  mail=ms===null?'':ms?'<p>&#9993; Photos emailed to '+E(em)+'</p>':'<p>&#9993; Email saved. It will send automatically when online.</p>';
  for(;;){if(r.ok){await ask('<div class="kdi">&#10003;</div><h2>All done!</h2><p>Your strip was sent to the printer. Please wait for it to come out.</p>'+qb+mail+tmr(ds),['Back to menu'],ds);return}
-  const a=await ask('<div class="kdi">!</div><h2>Printer problem</h2><p>'+E(r.err||'Printing failed.')+'</p><p>Your photos are saved. Staff can reprint them from the Event gallery.</p>'+qb+mail+tmr(30),['Try again','Close'],30);
+  if(r.uncertain){await ask('<div class="kdi">!</div><h2>Check the printer</h2><p>'+E(r.err||'The print result is uncertain.')+'</p><p>Check the paper output before starting another copy.</p>'+qb+mail,['Close']);return}
+  const a=await ask('<div class="kdi">!</div><h2>Printer problem</h2><p>'+E(r.err||'Printing failed.')+'</p><p>Your photos are saved. Staff can reprint them from the Event gallery.</p>'+qb+mail+tmr(30),r.uncertain?['Close']:['Try again','Close'],30);
   if(a!==0)return;r=await printStep()}}
 async function start(){if(busy||!S||!S.shots||!S.shots.length)return;busy=1;
  try{try{await QR.prepare(show,SPIN)}catch(e){console.warn(e)}const r=await printStep();hide();await emailStep();const em=S.email;await finalStep(r,em?sendMail():Promise.resolve(null),em)}
@@ -3340,7 +3389,7 @@ async function start(){if(busy||!S||!S.shots||!S.shots.length)return;busy=1;
 async function qrNow(){if(busy||!S||!S.shots||!S.shots.length)return;
  if(cfg.qrOn===false)return;if(!QR.on()){toast('QR code is off: add the download site URL and booth key in Settings');return}
  busy=1;try{await QR.prepare(show,SPIN)}catch(e){console.warn(e)}finally{hide();busy=0}}
-return{start,qrNow}})();
+return{start,qrNow,galleryPortablePrint}})();
 /* Testing mode: Share / Save PNG / Save JPEG / Print / Email used the preview as it was, with no QR (only Done made one). Make the QR first, then run the button. */
 (()=>{const w=(o,k)=>{const f=o&&o[k];if(typeof f!=='function'||f.__qr)return;const g=async function(...a){try{await KD.qrNow()}catch(e){console.warn(e)}return f.apply(this,a)};g.__qr=1;o[k]=g};
  w(window,'share');w(window,'prt');w(window,'mailSend');w(TS,'save')})();
@@ -3419,4 +3468,401 @@ window.yjFly=function(i){try{if(RM)return;const st=$('#yjst2'),sc=window.__yjs||
 yjSync();
 })();
 </script>
-</body></html>
+<script>
+/* MXW01/V5X BLE printer adapter. Protocol source notes are in MXW01-PRINTING.md. */
+(() => {
+  const WIDTH = 384;
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const FLOW_PAUSE = new Set(["AA01", "5178AE0101001070FF", "2221A800010020E0FF", "2221AE0101001070FF", "2221AE0001000000"]);
+  const FLOW_RESUME = new Set(["AA00", "5178AE0101000000FF", "2221A80001003090FF", "2221AE0101000000FF", "2221AE0001001000"]);
+  let waiters = [];
+  let inbox = [];
+  let flowWaiters = [];
+  let flowPaused = false;
+  let activePrintStatus = null;
+  let busy = false;
+  const status = (message) => {
+    if (message.startsWith("Printing ")) activePrintStatus = message;
+    else if (!message.startsWith("Printer buffer paused")) activePrintStatus = null;
+    const el = document.getElementById("blePrinterStatus"); if (el) el.textContent = message;
+  };
+  const bytes = (hex) => Uint8Array.from(hex.match(/../g).map((v) => parseInt(v, 16)));
+  const opcode = (v) => v && v.length >= 3 && v[0] === 0x22 && v[1] === 0x21 ? v[2] : -1;
+  const frameKey = (v) => Array.from(v, (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+
+  function setFlowPaused(paused) {
+    flowPaused = paused;
+    if (paused) {
+      if (busy) status("Printer buffer paused — waiting for printer…");
+      return;
+    }
+    const pending = flowWaiters.splice(0);
+    pending.forEach((w) => w.resolve());
+    if (busy && activePrintStatus) status(activePrintStatus);
+  }
+  function waitForFlowReady(timeout = 60000) {
+    if (!flowPaused) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      let timer;
+      const waiter = {
+        resolve: () => { clearTimeout(timer); resolve(); },
+        reject: (error) => { clearTimeout(timer); reject(error); }
+      };
+      timer = setTimeout(() => {
+        flowWaiters = flowWaiters.filter((w) => w !== waiter);
+        reject(new Error("Timed out waiting for the MXW01 print buffer to resume."));
+      }, timeout);
+      flowWaiters.push(waiter);
+    });
+  }
+
+  function waitFor(match, timeout, label) {
+    const idx = inbox.findIndex(match);
+    if (idx >= 0) return Promise.resolve(inbox.splice(idx, 1)[0]);
+    return new Promise((resolve, reject) => {
+      const waiter = { match, resolve: (v) => { clearTimeout(timer); resolve(v); } };
+      const timer = setTimeout(() => { waiters = waiters.filter((w) => w !== waiter); reject(new Error("Timed out waiting for printer " + label)); }, timeout);
+      waiters.push(waiter);
+    });
+  }
+  async function signChallenge(frame) {
+    if (frame.length < 16 || !crypto.subtle) return;
+    const challenge = frame.slice(6, 16), tail = Date.now() % 10000;
+    const t0 = Math.floor(tail / 100), t1 = tail % 100;
+    const mask = Uint8Array.from([0xA9,t1,0xD3,0x03,0x78,0xB6,0x15,t0,0xEA,0x82]);
+    const msg = Array.from(challenge, (v,i) => (v ^ mask[i]).toString(16).padStart(2,"0")).join("").toUpperCase();
+    const keyText = "93" + t0.toString(16).padStart(2,"0") + "e8ae5e93d79683dcaf9e" + t1.toString(16).padStart(2,"0") + "3ede35";
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(keyText), {name:"HMAC",hash:"SHA-256"}, false, ["sign"]);
+    const digest = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(msg)));
+    const answer = new Uint8Array(42);
+    answer.set(bytes("2221b3002200"));
+    answer[6]=digest[0]; answer[7]=t1; answer.set(digest.slice(1,29),8); answer[36]=t0; answer.set(digest.slice(29),37); answer[40]=0; answer[41]=0xff;
+    await writeControl(answer);
+  }
+  function onNotification(event) {
+    const v = event.target.value;
+    const frame = new Uint8Array(v.buffer.slice(v.byteOffset, v.byteOffset + v.byteLength));
+    const key = frameKey(frame);
+    if (FLOW_PAUSE.has(key)) { setFlowPaused(true); return; }
+    if (FLOW_RESUME.has(key)) { setFlowPaused(false); return; }
+    const op = opcode(frame);
+    if (op === 0xB3) signChallenge(frame).catch((e) => console.warn("MXW01 challenge response", e));
+    const done = [];
+    waiters = waiters.filter((w) => { if (w.match(frame)) { done.push(w); return false; } return true; });
+    done.forEach((w) => w.resolve(frame));
+    if (!done.length) { inbox.push(frame); if (inbox.length > 32) inbox.shift(); }
+  }
+  async function writeControl(data) {
+    const c = window.pbBlePrinterConnection;
+    if (!c || !c.server.connected) throw new Error("MXW01 disconnected. Reconnect it in Settings.");
+    if (c.control.properties.write && c.control.writeValueWithResponse) return c.control.writeValueWithResponse(data);
+    if (c.control.properties.writeWithoutResponse && c.control.writeValueWithoutResponse) return c.control.writeValueWithoutResponse(data);
+    throw new Error("MXW01 control characteristic does not support BLE writes.");
+  }
+  function crc8(data) {
+    let crc=0;
+    for (const b of data) { crc ^= b; for(let i=0;i<8;i++) crc=crc&128?((crc<<1)^7)&255:(crc<<1)&255; }
+    return crc;
+  }
+  function packet(cmd,payload) {
+    const out=new Uint8Array(8+payload.length);
+    out.set([0x22,0x21,cmd,0,payload.length&255,payload.length>>8]); out.set(payload,6);
+    out[out.length-2]=crc8(payload); out[out.length-1]=255; return out;
+  }
+  function prepare(image, quality, darkness) {
+    const hd=quality==="hd";
+    const densityIndex=darkness==="light"?0:darkness==="dark"?2:1;
+    const density=hd?[0x4B,0x55,0x62][densityIndex]:[0x5A,0x5D,0x62][densityIndex];
+    const height=Math.max(90,Math.ceil(WIDTH*image.height/image.width));
+    const canvas=document.createElement("canvas"); canvas.width=WIDTH; canvas.height=height;
+    const ctx=canvas.getContext("2d",{willReadFrequently:true}); ctx.fillStyle="#fff";ctx.fillRect(0,0,WIDTH,height);
+    ctx.drawImage(image,0,0,WIDTH,Math.ceil(WIDTH*image.height/image.width));
+    const imageData=ctx.getImageData(0,0,WIDTH,height), gray=new Float32Array(WIDTH*height);
+    for(let p=0;p<gray.length;p++){const i=p*4;gray[p]=imageData.data[i]*.299+imageData.data[i+1]*.587+imageData.data[i+2]*.114;}
+    const bytesPerRow=hd?WIDTH:WIDTH/8, raster=new Uint8Array(height*bytesPerRow);
+    if(hd){
+      for(let p=0;p<gray.length;p++)raster[p]=Math.max(0,Math.min(255,Math.round(gray[p])));
+      return {height,raster,bytesPerRow,density};
+    }
+    for(let y=0;y<height;y++)for(let x=0;x<WIDTH;x++){
+      const p=y*WIDTH+x, old=gray[p], ink=old<128; if(ink)raster[y*48+(x>>3)]|=1<<(x&7);
+      const e=old-(ink?0:255); if(x+1<WIDTH)gray[p+1]+=e*7/16;
+      if(y+1<height){if(x)gray[p+WIDTH-1]+=e*3/16;gray[p+WIDTH]+=e*5/16;if(x+1<WIDTH)gray[p+WIDTH+1]+=e/16;}
+    }
+    return {height,raster,bytesPerRow,density};
+  }
+  async function printImage(image, quality, paperType, darkness) {
+    if(busy)throw new Error("A portable print is already running.");
+    const c=window.pbBlePrinterConnection;
+    if(!c||!c.server.connected)throw new Error("MXW01 is not connected. Connect it in Settings first.");
+    busy=true; let accepted=false;
+    try{
+      status("Preparing MXW01 print…");
+      const hd=quality==="hd";
+      const labelPaper=paperType==="label";
+      const {height,raster,bytesPerRow,density}=prepare(image,hd?"hd":"graphics",darkness); if(height>65535)throw new Error("Photo is too long for the MXW01.");
+      // Fun Print's V5X command prioritizes label mode for MXW01; its
+      // combined gray-label mode is restricted to specific other models.
+      const mode=labelPaper?0x01:(hd?0x02:0x00);
+      if(!c.data.properties.writeWithoutResponse||!c.data.writeValueWithoutResponse)throw new Error("MXW01 raster BLE write mode is unavailable.");
+      status("Connecting to MXW01…"); await writeControl(bytes("2221b10001000000ff")); await sleep(250);
+      await writeControl(packet(0xA2,Uint8Array.of(density))); await sleep(100);
+      const start=new Uint8Array(12); start.set(bytes("2221a9000400"));
+      start.set([height&255,(height>>8)&255,0x30,mode],6);
+      status("Waiting for MXW01…");
+      let ack;
+      try{await writeControl(start);ack=await waitFor((f)=>opcode(f)===0xA9,20000,"page acceptance");}
+      catch(e){e.uncertain=true;throw e;}
+      const state=ack[6]; if(state===1)throw new Error("MXW01 is busy with the previous print. Wait and retry.");
+      if(state!==0)throw new Error("MXW01 rejected the job (status "+state+"). Check paper, cover, and battery.");
+      accepted=true;
+      status(hd?"Printing HD grayscale on "+(labelPaper?"label paper":"continuous paper")+"…":"Printing graphics on "+(labelPaper?"label paper":"continuous paper")+"…");
+      for(let y=0;y<height;y++){
+        const row=y*bytesPerRow;
+        for(let offset=0;offset<bytesPerRow;offset+=48){
+          await waitForFlowReady();
+          await c.data.writeValueWithoutResponse(raster.slice(row+offset,row+Math.min(offset+48,bytesPerRow)));
+          // Gray8 has eight 48-byte writes per row. V5X printers can signal
+          // buffer pause/resume asynchronously; honor those before sending more.
+          if(hd&&offset+48<bytesPerRow)await sleep(4);
+        }
+        await sleep(12);
+      }
+      await waitForFlowReady();
+      // Ignore earlier idle/ready notifications; completion must follow this job's flush.
+      inbox = [];
+      await writeControl(bytes("2221ad000100000000"));
+      try{await waitFor((f)=>opcode(f)===0xAA||(opcode(f)===0xA1&&f.length>6&&f[6]===0),60000,"print completion");}
+      catch(e){e.uncertain=true;throw e;}
+      status("Printed: "+(cfg.blePrinterName||"MXW01"));
+    }catch(e){if(accepted)e.uncertain=true;status(e.uncertain?"Print result uncertain — check printer before retry":"Print failed: "+(e.message||e));throw e;}
+    finally{busy=false;activePrintStatus=null;}
+  }
+  function resetNotifications() {
+    inbox = [];
+    flowPaused = false;
+    const pending = flowWaiters.splice(0);
+    pending.forEach((w) => w.reject(new Error("BLE connection closed while waiting for the printer buffer.")));
+  }
+  window.pbBlePrinter={printImage,width:WIDTH,onNotification,resetNotifications};
+})();
+
+</script>
+<script>
+/* Local BLE printer discovery and GATT connection for the Settings > Print panel. */
+(() => {
+  const SERVICE = "0000ae30-0000-1000-8000-00805f9b34fb";
+  const CONTROL = "0000ae01-0000-1000-8000-00805f9b34fb";
+  const NOTIFY = "0000ae02-0000-1000-8000-00805f9b34fb";
+  const DATA = "0000ae03-0000-1000-8000-00805f9b34fb";
+  const esc = (s) => String(s).replace(/[&<>\"]/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"
+  }[c]));
+  let currentDevice = null;
+  let currentServer = null;
+  let removeScanListener = null;
+  let scanTimer = null;
+
+  function status(message) {
+    const el = document.getElementById("blePrinterStatus");
+    if (el) el.textContent = message;
+  }
+  function refreshDisconnectButton() {
+    const button = document.getElementById("blePrinterDisconnect");
+    if (button) button.disabled = !(currentServer && currentServer.connected);
+  }
+  function disconnectPrinter() {
+    const name = cfg.blePrinterName || "printer";
+    if (window.pbBlePrinter && window.pbBlePrinter.resetNotifications) window.pbBlePrinter.resetNotifications();
+    if (currentServer && currentServer.connected) currentServer.disconnect();
+    currentServer = null;
+    currentDevice = null;
+    window.pbBlePrinterConnection = null;
+    status("Disconnected from " + name);
+    refreshDisconnectButton();
+  }
+
+  function ensureChooser() {
+    if (document.getElementById("blePrinterChooser")) return;
+    const modal = document.createElement("div");
+    modal.id = "blePrinterChooser";
+    modal.style.cssText = "display:none;position:fixed;inset:0;z-index:100000;background:#000b;align-items:center;justify-content:center;padding:20px";
+    modal.innerHTML = '<div style="background:#20212a;color:#fff;border:1px solid #555;border-radius:18px;padding:24px;width:min(520px,90vw);max-height:80vh;overflow:auto"><h2 style="margin-top:0">Connect / Switch BLE device</h2><p id="bleScanHint">Scanning nearby BLE devices…</p><div id="bleDeviceList"></div><button class="btn sm" id="bleCancel" style="margin-top:14px">Cancel</button></div>';
+    document.body.appendChild(modal);
+    document.getElementById("bleCancel").onclick = () => {
+      if (window.pbBle) window.pbBle.cancel();
+      clearTimeout(scanTimer);
+      scanTimer = null;
+      modal.style.display = "none";
+      if (removeScanListener) removeScanListener();
+      removeScanListener = null;
+    };
+  }
+
+  function renderDevices(devices) {
+    const list = document.getElementById("bleDeviceList");
+    const hint = document.getElementById("bleScanHint");
+    if (!list || !hint) return;
+    const rows = (devices || []).filter((d) => d && d.id);
+    hint.textContent = rows.length
+      ? "Choose MXW01 or another compatible BLE printer."
+      : "Scanning… Turn on the printer and keep it nearby.";
+    list.innerHTML = rows.map((d) =>
+      '<button class="btn sm" data-ble-id="' + esc(d.id) + '" style="display:block;width:100%;margin:8px 0;text-align:left">' +
+      esc(d.name || "Unnamed BLE device") + "</button>"
+    ).join("");
+    list.querySelectorAll("[data-ble-id]").forEach((button) => {
+      button.onclick = () => window.pbBle.choose(button.dataset.bleId);
+    });
+  }
+
+  async function connectOrSwitch() {
+    const bridge = !!window.pbBle; // Electron app: custom chooser. Browser: native chooser.
+    if (!navigator.bluetooth) {
+      status("Web Bluetooth is unavailable. Use Chrome or Edge over https:// or localhost.");
+      return;
+    }
+    ensureChooser();
+    const modal = document.getElementById("blePrinterChooser");
+    if (bridge) {
+      modal.style.display = "flex";
+      status("Scanning nearby BLE devices…");
+      removeScanListener = window.pbBle.onDevices(renderDevices);
+      clearTimeout(scanTimer);
+      scanTimer = setTimeout(() => {
+        if (window.pbBle) window.pbBle.cancel();
+      }, 30000);
+    } else {
+      status("Choose your printer in the browser prompt…");
+    }
+    try {
+      // This call begins directly from the operator's button press, as Web Bluetooth requires.
+      const device = await navigator.bluetooth.requestDevice({
+        acceptAllDevices: true,
+        optionalServices: [SERVICE]
+      });
+      clearTimeout(scanTimer);
+      scanTimer = null;
+      if (removeScanListener) removeScanListener();
+      removeScanListener = null;
+      modal.style.display = "none";
+      status("Connecting to " + (device.name || "BLE printer") + "…");
+
+      if (currentServer && currentServer.connected) currentServer.disconnect();
+      if (window.pbBlePrinter && window.pbBlePrinter.resetNotifications) window.pbBlePrinter.resetNotifications();
+      currentDevice = device;
+      currentServer = await device.gatt.connect();
+      const service = await currentServer.getPrimaryService(SERVICE);
+      const control = await service.getCharacteristic(CONTROL);
+      const notifications = await service.getCharacteristic(NOTIFY);
+      const data = await service.getCharacteristic(DATA);
+      if (window.pbBlePrinter && window.pbBlePrinter.onNotification) {
+        notifications.addEventListener("characteristicvaluechanged", window.pbBlePrinter.onNotification);
+      }
+      if (notifications.properties.notify) await notifications.startNotifications();
+
+      cfg.blePrinterName = device.name || "MXW01";
+      save();
+      status("Connected: " + cfg.blePrinterName);
+      refreshDisconnectButton();
+      device.addEventListener("gattserverdisconnected", () => {
+        if (window.pbBlePrinter && window.pbBlePrinter.resetNotifications) window.pbBlePrinter.resetNotifications();
+        currentServer = null;
+        currentDevice = null;
+        window.pbBlePrinterConnection = null;
+        status("Disconnected from " + (cfg.blePrinterName || "printer"));
+        refreshDisconnectButton();
+      }, { once: true });
+      // Keep the discovered GATT handles available to the later verified print driver.
+      window.pbBlePrinterConnection = { device, server: currentServer, service, control, notifications, data };
+    } catch (error) {
+      clearTimeout(scanTimer);
+      scanTimer = null;
+      if (removeScanListener) removeScanListener();
+      removeScanListener = null;
+      modal.style.display = "none";
+      status("Not connected: " + ((error && error.message) || "BLE scan or connection failed"));
+    }
+  }
+
+  const originalSbody = window.sbody || (typeof sbody === "function" ? sbody : null);
+  if (originalSbody) {
+    window.sbody = sbody = function () {
+      originalSbody();
+      try {
+        const panel = document.querySelector('#sbody .spane[data-t="Print"]');
+        if (!panel || document.getElementById("blePrinterPanel")) return;
+        const printerBox = panel.querySelector("#prBox");
+        const printerHeading = printerBox && printerBox.previousElementSibling;
+        if (printerHeading && printerHeading.classList.contains("sec")) printerHeading.textContent = "Windows printer";
+        const section =
+          '<div class="sec">Fun Print / MXW01 (BLE)</div>' +
+          '<div id="blePrinterPanel"><div class="rw"><span>Device</span>' +
+          '<b id="blePrinterStatus">' + esc(cfg.blePrinterName ? "Saved: " + cfg.blePrinterName : "Not connected") + '</b>' +
+          '<button class="btn sm" id="blePrinterConnect">Connect / Switch device</button>' +
+          '<button class="btn sm" id="blePrinterDisconnect" disabled>Disconnect</button></div>' +
+          '<div class="rw"><span>Print quality</span><select id="blePrintQuality">' +
+          '<option value="graphics">Graphics · faster</option><option value="hd">HD · grayscale, slower</option>' +
+          '</select></div>' +
+          '<div class="rw"><span>Print darkness</span><select id="blePrintDensity">' +
+          '<option value="light">Light</option><option value="normal">Normal</option><option value="dark">Dark</option>' +
+          '</select></div>' +
+          '<div class="rw"><span>Paper type</span><select id="blePaperType">' +
+          '<option value="continuous">Gapless continuous paper</option><option value="label">Label paper with gaps</option>' +
+          '</select></div>' +
+          '<p class="hint">Prints locally over BLE when Portable printer is selected. Keep the printer powered on and nearby.</p></div>';
+        const mode =
+          '<div class="sec">Printer mode</div><div class="rw"><span>Use</span><select id="printerMode">' +
+          '<option value="windows">Normal printer (Windows)</option><option value="portable">Portable printer (MXW01 BLE)</option>' +
+          '</select></div>';
+        panel.insertAdjacentHTML("afterbegin", mode);
+        if (printerHeading) printerHeading.insertAdjacentHTML("beforebegin", section);
+        else panel.insertAdjacentHTML("afterbegin", section);
+        const modeSelect = document.getElementById("printerMode");
+        modeSelect.value = cfg.printerMode === "portable" ? "portable" : "windows";
+        const qualitySelect = document.getElementById("blePrintQuality");
+        qualitySelect.value = cfg.blePrintQuality === "hd" ? "hd" : "graphics";
+        qualitySelect.onchange = () => {
+          cfg.blePrintQuality = qualitySelect.value === "hd" ? "hd" : "graphics";
+          save();
+        };
+        const densitySelect = document.getElementById("blePrintDensity");
+        densitySelect.value = cfg.blePrintDensity === "light" || cfg.blePrintDensity === "dark" ? cfg.blePrintDensity : "normal";
+        densitySelect.onchange = () => {
+          cfg.blePrintDensity = densitySelect.value === "light" || densitySelect.value === "dark" ? densitySelect.value : "normal";
+          save();
+        };
+        const paperSelect = document.getElementById("blePaperType");
+        paperSelect.value = cfg.blePaperType === "label" ? "label" : "continuous";
+        paperSelect.onchange = () => {
+          cfg.blePaperType = paperSelect.value === "label" ? "label" : "continuous";
+          save();
+        };
+        const setMode = () => {
+          cfg.printerMode = modeSelect.value;
+          save();
+          const box = document.getElementById("prBox");
+          if (box) {
+            box.hidden = cfg.printerMode === "portable";
+            if (box.previousElementSibling) box.previousElementSibling.hidden = box.hidden;
+          }
+          const blePanel = document.getElementById("blePrinterPanel");
+          if (blePanel) {
+            blePanel.hidden = cfg.printerMode !== "portable";
+            if (blePanel.previousElementSibling) blePanel.previousElementSibling.hidden = blePanel.hidden;
+          }
+        };
+        modeSelect.onchange = setMode;
+        setMode();
+        document.getElementById("blePrinterConnect").onclick = connectOrSwitch;
+        document.getElementById("blePrinterDisconnect").onclick = disconnectPrinter;
+        refreshDisconnectButton();
+        if (typeof fillPrinters === "function") fillPrinters();
+      } catch (error) {
+        console.warn("BLE printer panel", error);
+      }
+    };
+  }
+})();
+
+</script></body></html>
